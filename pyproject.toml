@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "opensearch-protobufs"
+version = "0.0.0"  # overwritten by Bazel genrule (sed)
+description = "Generated OpenSearch protocol buffer and gRPC bindings for Python."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+
+authors = [
+  { name = "OpenSearch Team" },
+]
+
+classifiers = [
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+]
+
+dependencies = [
+  "protobuf>=3.25.8",
+  "grpcio>=1.70.0",
+]
+
+[project.urls]
+Homepage = "https://opensearch.org/"
+"Bug Tracker" = "https://github.com/opensearch-project/opensearch-protobufs/issues"
+Documentation = "https://github.com/opensearch-project/opensearch-protobufs/blob/main/README.md"
+"Source Code" = "https://github.com/opensearch-project/opensearch-protobufs"
+
+[tool.setuptools.packages.find]
+# Explicit discovery — avoids setuptools accide
+

@@ -71,3 +71,6 @@ protos/generated/.openapi-generator/
 protos/generated/.openapi-generator-ignore
 /cloned-repo
 opensearch-openapi.yaml
+
+# Python
+opensearch_protobufs.egg-info/

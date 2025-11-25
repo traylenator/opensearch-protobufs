@@ -167,3 +167,51 @@ py_wheel(
         ":python_protos_all",
     ],
 )
+
+genrule(
+    name = "opensearch_protos_sdist",
+    srcs = [
+        ":python_protos_all",  # provides generated opensearch/protobufs/*.{py,pyi}
+        "pyproject.toml",
+        "LICENSE.txt",
+        "NOTICE.txt",
+        "README.md",
+    ],
+    outs = ["opensearch_protobufs-%s.tar.gz" % VERSION],
+    cmd = """
+set -eu
+
+VERSION="{VERSION}"
+SDIST_ROOT="$(@D)/opensearch_protobufs-$${VERSION}"
+
+rm -rf "$$SDIST_ROOT"
+mkdir -p "$$SDIST_ROOT"
+
+# Rewrite version inside pyproject.toml for the sdist
+sed -E 's/^version\\s*=.*/version = "'$$VERSION'"/' pyproject.toml > "$$SDIST_ROOT/pyproject.toml"
+
+cp LICENSE.txt "$$SDIST_ROOT/"
+cp NOTICE.txt "$$SDIST_ROOT/"
+cp README.md "$$SDIST_ROOT/"
+
+# Copy only the generated opensearch/* files from :python_protos_all
+for f in $(SRCS); do
+  case "$$f" in
+    *opensearch/*)
+      # Strip everything up to and including "opensearch/"
+      rel=$${f#*opensearch/}
+      # Get directory part of rel (using backticks, not $())
+      rel_dir=`dirname "$$rel"`
+      dest_dir="$$SDIST_ROOT/opensearch/$$rel_dir"
+      mkdir -p "$$dest_dir"
+      cp "$$f" "$$dest_dir/"
+      ;;
+  esac
+done
+
+# Create the sdist tarball: opensearch_protobufs-<version>/...
+tar -C "$(@D)" -czf "$@" "opensearch_protobufs-$$VERSION"
+""".format(VERSION = VERSION),
+)
+
+

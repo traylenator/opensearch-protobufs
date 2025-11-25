@@ -95,6 +95,7 @@ RUN bazel build //:python_schemas //:python_services
 FROM build-bazel-python AS package-bazel-python
 
 RUN bazel build //:opensearch_protos_wheel
+RUN bazel build //:opensearch_protos_sdist
 
 FROM package-bazel-python AS test-bazel-python
 
