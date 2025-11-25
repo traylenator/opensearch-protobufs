@@ -199,8 +199,7 @@ for f in $(SRCS); do
   case "$$f" in
     *opensearch/*)
       # Strip everything up to and including "opensearch/"
-      rel=$${f#*opensearch/}
-      # Get directory part of rel (using backticks, not $())
+      rel=`echo "$$f" | sed 's|^.*opensearch/||'`
       rel_dir=`dirname "$$rel"`
       dest_dir="$$SDIST_ROOT/opensearch/$$rel_dir"
       mkdir -p "$$dest_dir"
@@ -213,5 +212,4 @@ done
 tar -C "$(@D)" -czf "$@" "opensearch_protobufs-$$VERSION"
 """.format(VERSION = VERSION),
 )
-
 
